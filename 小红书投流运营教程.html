@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书投流运营教程 | 从入门到精通</title>
+<style>
+  :root {
+    --red: #FF2442;
+    --red-light: #FF6B7A;
+    --red-pale: #FFF0F2;
+    --dark: #1A1A2E;
+    --gray: #6B7280;
+    --gray-light: #F3F4F6;
+    --white: #FFFFFF;
+    --gold: #F59E0B;
+    --green: #10B981;
+    --blue: #3B82F6;
+    --purple: #8B5CF6;
+    --shadow: 0 4px 20px rgba(255,36,66,0.10);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+    background: #FFF7F8;
+    color: var(--dark);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: linear-gradient(135deg, #FF2442 0%, #FF6B7A 50%, #FF9BAD 100%);
+    padding: 48px 20px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    max-width: 320px;
+    margin: 0 auto 24px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .num {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    display: block;
+  }
+  .hero-stat .label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* ── NAV ── */
+  .nav-bar {
+    background: #fff;
+    border-bottom: 1px solid #FFE4E8;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-inner {
+    display: flex;
+    padding: 0 12px;
+    min-width: max-content;
+  }
+  .nav-item {
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-item.active, .nav-item:hover {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 28px 16px;
+    display: none;
+  }
+  .section.active { display: block; }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .icon {
+    width: 32px; height: 32px;
+    background: var(--red);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 20px;
+    padding-left: 40px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid #FFE8EB;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: auto;
+  }
+  .tag-red { background: var(--red-pale); color: var(--red); }
+  .tag-green { background: #ECFDF5; color: var(--green); }
+  .tag-blue { background: #EFF6FF; color: var(--blue); }
+  .tag-gold { background: #FFFBEB; color: var(--gold); }
+  .tag-purple { background: #F5F3FF; color: var(--purple); }
+
+  /* ── TOOL COMPARISON ── */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .tool-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 2px solid transparent;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tool-card.shutiao { border-color: #FF6B7A20; }
+  .tool-card.juguang { border-color: #3B82F620; }
+  .tool-card.puguying { border-color: #10B98120; }
+  .tool-card.qianfan { border-color: #8B5CF620; }
+  .tool-emoji { font-size: 28px; margin-bottom: 8px; }
+  .tool-name {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .tool-desc {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+  .tool-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 8px;
+    margin-top: 8px;
+  }
+
+  /* ── COMPARE TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .compare-table th {
+    background: var(--red);
+    color: #fff;
+    padding: 10px 8px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .compare-table th:first-child {
+    text-align: left;
+    background: #CC1A34;
+  }
+  .compare-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #FFF0F2;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .compare-table td:first-child {
+    font-weight: 600;
+    text-align: left;
+    color: var(--dark);
+    background: #FFF7F8;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .check { color: var(--green); font-weight: 700; }
+  .cross { color: #E5E7EB; }
+  .partial { color: var(--gold); }
+
+  /* ── STEPS ── */
+  .steps { counter-reset: step; }
+  .step-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .step-item::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 36px;
+    bottom: -16px;
+    width: 2px;
+    background: linear-gradient(#FFE4E8, transparent);
+  }
+  .step-item:last-child::before { display: none; }
+  .step-num {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--red), var(--red-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(255,36,66,0.3);
+  }
+  .step-content {
+    flex: 1;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid #FFE8EB;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .step-content h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .step-content p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+  .step-tip {
+    background: #FFF7ED;
+    border-left: 3px solid var(--gold);
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+    color: #92400E;
+    margin-top: 8px;
+  }
+
+  /* ── METRICS ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .metric-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid #FFE8EB;
+    text-align: center;
+  }
+  .metric-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--red);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .metric-label {
+    font-size: 11px;
+    color: var(--gray);
+    font-weight: 600;
+  }
+  .metric-sub {
+    font-size: 10px;
+    color: #9CA3AF;
+    margin-top: 2px;
+  }
+  .metric-card.good .metric-value { color: var(--green); }
+  .metric-card.warn .metric-value { color: var(--gold); }
+  .metric-card.bad .metric-value { color: #EF4444; }
+
+  /* ── BUDGET BAR ── */
+  .budget-phases {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid #FFE8EB;
+  }
+  .phase-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .phase-row:last-child { margin-bottom: 0; }
+  .phase-name {
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 52px;
+    color: var(--dark);
+  }
+  .phase-bar-wrap {
+    flex: 1;
+    background: #F3F4F6;
+    border-radius: 8px;
+    height: 22px;
+    overflow: hidden;
+    position: relative;
+  }
+  .phase-bar {
+    height: 100%;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    transition: width 0.8s ease;
+  }
+  .phase-pct {
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 36px;
+    text-align: right;
+    color: var(--gray);
+  }
+
+  /* ── PILLS ── */
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pill {
+    background: var(--red-pale);
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid #FFD0D8;
+  }
+  .pill.blue { background: #EFF6FF; color: var(--blue); border-color: #BFDBFE; }
+  .pill.green { background: #ECFDF5; color: var(--green); border-color: #A7F3D0; }
+  .pill.gold { background: #FFFBEB; color: var(--gold); border-color: #FDE68A; }
+  .pill.purple { background: #F5F3FF; color: var(--purple); border-color: #DDD6FE; }
+
+  /* ── WARN BOX ── */
+  .warn-box {
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+  }
+  .warn-box .icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .warn-box h5 { font-size: 13px; font-weight: 700; color: #92400E; margin-bottom: 4px; }
+  .warn-box p { font-size: 12px; color: #B45309; line-height: 1.5; }
+
+  .success-box {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+  }
+  .success-box .icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .success-box h5 { font-size: 13px; font-weight: 700; color: #065F46; margin-bottom: 4px; }
+  .success-box p { font-size: 12px; color: #047857; line-height: 1.5; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #FFD0D8, transparent);
+    margin: 18px 0;
+  }
+
+  /* ── KEYWORD TABLE ── */
+  .kw-section {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid #FFE8EB;
+    margin-bottom: 14px;
+  }
+  .kw-header {
+    background: var(--red);
+    color: #fff;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .kw-body {
+    padding: 12px 16px;
+  }
+  .kw-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #FFF0F2;
+    font-size: 12px;
+  }
+  .kw-row:last-child { border-bottom: none; }
+  .kw-type {
+    font-weight: 700;
+    min-width: 56px;
+    color: var(--red);
+  }
+  .kw-examples {
+    color: var(--gray);
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--dark);
+    padding: 28px 20px;
+    text-align: center;
+  }
+  .footer h3 {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+  .footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,36,66,0.15);
+    border: 1px solid rgba(255,36,66,0.3);
+    color: #FF6B7A;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 14px;
+  }
+
+  /* ── ACCORDION ── */
+  .accordion-item {
+    background: var(--white);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #FFE8EB;
+    overflow: hidden;
+  }
+  .accordion-header {
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .accordion-arrow {
+    font-size: 12px;
+    transition: transform 0.3s;
+    color: var(--red);
+  }
+  .accordion-item.open .accordion-arrow {
+    transform: rotate(180deg);
+  }
+  .accordion-body {
+    display: none;
+    padding: 0 16px 14px;
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+  .accordion-item.open .accordion-body {
+    display: block;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 24px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red), #FFD0D8, transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -20px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid #FFD0D8;
+    box-shadow: 0 0 0 3px #FFF0F2;
+  }
+  .tl-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── SCROLLTOP ── */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    background: var(--red);
+    color: #fff;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 14px rgba(255,36,66,0.4);
+    cursor: pointer;
+    z-index: 99;
+    border: none;
+  }
+  .scroll-top.show { display: flex; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--red), #FF9BAD);
+    z-index: 200;
+    transition: width 0.1s;
+  }
+
+  @media (min-width: 640px) {
+    .hero h1 { font-size: 34px; }
+    .metrics-grid { grid-template-columns: repeat(4, 1fr); }
+    .tool-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📚 2025 最新版</div>
+  <h1>小红书投流<br>运营实战教程</h1>
+  <p>从薯条到聚光，全工具解析 · 投流逻辑 · 定向策略 · 数据优化 · 避坑指南</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="num">5</span>
+      <span class="label">核心工具</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">8</span>
+      <span class="label">实操章节</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">30+</span>
+      <span class="label">实用技巧</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <div class="nav-item active" onclick="switchTab(this, 'overview')">📖 总览</div>
+    <div class="nav-item" onclick="switchTab(this, 'tools')">🛠️ 工具对比</div>
+    <div class="nav-item" onclick="switchTab(this, 'shutiao')">🍟 薯条投放</div>
+    <div class="nav-item" onclick="switchTab(this, 'juguang')">🔦 聚光投放</div>
+    <div class="nav-item" onclick="switchTab(this, 'targeting')">🎯 定向策略</div>
+    <div class="nav-item" onclick="switchTab(this, 'budget')">💰 预算分配</div>
+    <div class="nav-item" onclick="switchTab(this, 'data')">📊 数据优化</div>
+    <div class="nav-item" onclick="switchTab(this, 'pitfalls')">⚠️ 避坑指南</div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════ -->
+<!-- TAB 1: 总览 -->
+<!-- ═══════════════════════════════════ -->
+<div class="section active" id="tab-overview">
+
+  <div class="section-title">
+    <div class="icon">📖</div>
+    投流是什么？先搞懂底层逻辑
+  </div>
+  <div class="section-sub">读懂再投钱，事半功倍</div>
+
+  <div class="card">
+    <div class="card-title">💡 投流的本质</div>
+    <p style="font-size:13px; color:var(--gray); line-height:1.7;">
+      投流 = <strong style="color:var(--red)">用钱换确定性流量</strong>，而非买单纯的曝光。平台算法核心是<strong>互动率</strong>——笔记只有获得足够多的点赞、收藏、评论，才会被系统持续放量。投流本质是<strong>给好内容加速</strong>，内容差投再多钱也是打水漂。
+    </p>
+    <div class="divider"></div>
+    <p style="font-size:12px; color:var(--gray);">📌 投流黄金法则：<strong style="color:var(--dark)">内容质量 × 精准定向 × 合理预算</strong> = 最优ROI</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔄 小红书流量分发机制</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-title">① 发布 → 初始曝光</div>
+        <div class="tl-desc">系统给予200-500次初始曝光，推送给账号现有粉丝及标签匹配人群</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-title">② 数据采集 → CES评分</div>
+        <div class="tl-desc">系统计算互动率（赞藏评/曝光），互动率＞3%触发下一轮扩量，低于阈值则停止推送</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-title">③ 逐级放量 → 爆款形成</div>
+        <div class="tl-desc">每一轮互动数据良好，系统自动扩大推送量级，最终形成10万+曝光爆款</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-title">④ 付费投流 → 加速曝光</div>
+        <div class="tl-desc">薯条/聚光本质是"购买"更多初始曝光次数，让内容在更短时间获得更多数据验证机会</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ 投流前自检清单</div>
+    <p style="font-size:12px;color:var(--gray);margin-bottom:10px;">以下条件满足≥4条，再考虑付费投流</p>
+    <div id="checklist">
+      <label class="check-item" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #FFF0F2;cursor:pointer;">
+        <input type="checkbox" style="margin-top:2px;accent-color:var(--red);width:15px;height:15px;flex-shrink:0;">
+        <span style="font-size:13px;color:var(--dark);">封面图点击率吸引人（高对比、有文字钩子）</span>
+      </label>
+      <label class="check-item" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #FFF0F2;cursor:pointer;">
+        <input type="checkbox" style="margin-top:2px;accent-color:var(--red);width:15px;height:15px;flex-shrink:0;">
+        <span style="font-size:13px;color:var(--dark);">笔记自然流量24h内互动率＞3%</span>
+      </label>
+      <label class="check-item" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #FFF0F2;cursor:pointer;">
+        <input type="checkbox" style="margin-top:2px;accent-color:var(--red);width:15px;height:15px;flex-shrink:0;">
+        <span style="font-size:13px;color:var(--dark);">标题包含用户搜索词（品类词+场景词）</span>
+      </label>
+      <label class="check-item" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #FFF0F2;cursor:pointer;">
+        <input type="checkbox" style="margin-top:2px;accent-color:var(--red);width:15px;height:15px;flex-shrink:0;">
+        <span style="font-size:13px;color:var(--dark);">内容提供真实价值（解决痛点 / 引发共鸣）</span>
+      </label>
+      <label class="check-item" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #FFF0F2;cursor:pointer;">
+        <input type="checkbox" style="margin-top:2px;accent-color:var(--red);width:15px;height:15px;flex-shrink:0;">
+        <span style="font-size:13px;color:var(--dark);">评论区有引导性话题（促进评论互动）</span>
+      </label>
+      <label class="check-item" style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;cursor:pointer;">
+        <input type="checkbox" style="margin-top:2px;accent-color:var(--red);width:15px;height:15px;flex-shrink:0;">
+        <span style="font-size:13px;color:var(--dark);">视频笔记前3秒有强吸引力（跳出率＜45%）</span>
+      </label>
+    </div>
+    <div id="check-result" style="margin-top:12px;padding:10px;background:var(--red-pale);border-radius:10px;font-size:12px;color:var(--red);font-weight:600;text-align:center;display:none;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🕐 最佳投放时段</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <div style="background:#FFF0F2;border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">🌅</div>
+        <div style="font-size:13px;font-weight:700;color:var(--red);">早7-9点</div>
+        <div style="font-size:11px;color:var(--gray);">通勤刷机<br>高活跃</div>
+      </div>
+      <div style="background:#FFF0F2;border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">☀️</div>
+        <div style="font-size:13px;font-weight:700;color:var(--red);">午12-14点</div>
+        <div style="font-size:11px;color:var(--gray);">午休刷图<br>峰值期</div>
+      </div>
+      <div style="background:#FFF0F2;border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-size:18px;margin-bottom:4px;">🌙</div>
+        <div style="font-size:13px;font-weight:700;color:var(--red);">晚7-11点</div>
+        <div style="font-size:11px;color:var(--gray);">睡前休闲<br>最高峰</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--gray);margin-top:10px;">💡 黄金时段互动率比其他时段高 <strong style="color:var(--red)">3倍以上</strong>，尤其是晚7-11点建议重点预算投入</p>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- TAB 2: 工具对比 -->
+<!-- ═══════════════════════════════════ -->
+<div class="section" id="tab-tools">
+
+  <div class="section-title">
+    <div class="icon">🛠️</div>
+    5大官方投流工具全对比
+  </div>
+  <div class="section-sub">搞清楚用哪个工具，是省钱的第一步</div>
+
+  <div class="tool-grid">
+    <div class="tool-card shutiao">
+      <div class="tool-emoji">🍟</div>
+      <div class="tool-name" style="color:var(--red);">薯条</div>
+      <div class="tool-desc">笔记加热工具，无广告标识，原生感强</div>
+      <span class="tool-badge" style="background:#FFE4E8;color:var(--red);">新手首选</span>
+    </div>
+    <div class="tool-card juguang">
+      <div class="tool-emoji">🔦</div>
+      <div class="tool-name" style="color:var(--blue);">聚光</div>
+      <div class="tool-desc">企业广告平台，精准定向，支持搜索+信息流</div>
+      <span class="tool-badge" style="background:#EFF6FF;color:var(--blue);">精准投放</span>
+    </div>
+    <div class="tool-card puguying">
+      <div class="tool-emoji">🌸</div>
+      <div class="tool-name" style="color:var(--green);">蒲公英</div>
+      <div class="tool-desc">KOL/KOC达人合作平台，内容种草</div>
+      <span class="tool-badge" style="background:#ECFDF5;color:var(--green);">达人合作</span>
+    </div>
+    <div class="tool-card qianfan">
+      <div class="tool-emoji">⛵</div>
+      <div class="tool-name" style="color:var(--purple);">千帆/乘风</div>
+      <div class="tool-desc">电商直播加热工具，带货转化专用</div>
+      <span class="tool-badge" style="background:#F5F3FF;color:var(--purple);">电商转化</span>
+    </div>
+  </div>
+
+  <div style="overflow-x:auto;margin-bottom:14px;">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>对比维度</th>
+          <th>🍟 薯条</th>
+          <th>🔦 聚光</th>
+          <th>🌸 蒲公英</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>开通门槛</td>
+          <td>无门槛</td>
+          <td>企业认证</td>
+          <td>粉丝1000+</td>
+        </tr>
+        <tr>
+          <td>操作入口</td>
+          <td>APP内</td>
+          <td>PC后台</td>
+          <td>PC后台</td>
+        </tr>
+        <tr>
+          <td>最低预算</td>
+          <td>50元/次</td>
+          <td>500元/日</td>
+          <td>视达人定</td>
+        </tr>
+        <tr>
+          <td>定向精度</td>
+          <td class="partial">●●○○○</td>
+          <td class="check">●●●●●</td>
+          <td class="partial">●●●○○</td>
+        </tr>
+        <tr>
+          <td>广告标识</td>
+          <td class="check">无（原生）</td>
+          <td class="cross">有（广告）</td>
+          <td class="check">无（内容）</td>
+        </tr>
+        <tr>
+          <td>搜索投放</td>
+          <td class="cross">✗</td>
+          <td class="check">✓</td>
+          <td class="cross">✗</td>
+        </tr>
+        <tr>
+          <td>转化追踪</td>
+          <td class="cross">基础</td>
+          <td class="check">完整</td>
+          <td class="partial">有限</td>
+        </tr>
+        <tr>
+          <td>适合阶段</td>
+          <td>测试期/冷启动</td>
+          <td>放量/转化期</td>
+          <td>种草/品牌期</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 工具选择决策树</div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        我是个人号/粉丝少，想测试内容 → 用什么？
+        <span class="accordion-arrow">▼</span>
+      </div>
+      <div class="accordion-body">
+        <strong style="color:var(--red);">首选薯条。</strong>无需企业认证，APP内一键操作，50元起投即可测试内容的市场反应。先用薯条跑量，找到高互动率的爆文模板，再考虑升级到聚光。
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        我是品牌商家，要精准获客/收集线索 → 用什么？
+        <span class="accordion-arrow">▼</span>
+      </div>
+      <div class="accordion-body">
+        <strong style="color:var(--blue);">首选聚光。</strong>支持精准定向（年龄/兴趣/关键词/消费能力），可设置客资收集/商品销量等转化目标，拥有完整数据回传链路，是品牌精准获客的核心工具。
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        我想做品牌种草/打响知名度 → 用什么？
+        <span class="accordion-arrow">▼</span>
+      </div>
+      <div class="accordion-body">
+        <strong style="color:var(--green);">薯条 + 蒲公英组合。</strong>用蒲公英与KOC/KOL合作产出优质种草内容，再用薯条对表现好的笔记进行加热放量，ROI往往优于纯硬广。
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        我在跑直播电商带货 → 用什么？
+        <span class="accordion-arrow">▼</span>
+      </div>
+      <div class="accordion-body">
+        <strong style="color:var(--purple);">乘风（直播专属）+ 聚光。</strong>乘风专为直播间引流设计，可在直播进行中实时加热，配合聚光的电商转化目标，形成"引流-成交"完整闭环。
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- TAB 3: 薯条投放 -->
+<!-- ═══════════════════════════════════ -->
+<div class="section" id="tab-shutiao">
+
+  <div class="section-title">
+    <div class="icon">🍟</div>
+    薯条投放：手把手操作指南
+  </div>
+  <div class="section-sub">小红书最简单的付费工具，新手必学</div>
+
+  <div class="success-box">
+    <div class="icon">✅</div>
+    <div>
+      <h5>薯条适合场景</h5>
+      <p>测试内容好坏 · 快速起量暖帖 · 涨粉引流 · 低门槛小预算试水 · 原生感强不影响体验</p>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:16px;margin:20px 0 12px;">
+    <div class="icon" style="width:26px;height:26px;font-size:13px;">📋</div>
+    操作步骤
+  </div>
+
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>进入薯条入口</h4>
+        <p>打开小红书APP → 进入目标笔记 → 点击右下角「···」→ 选择「推广笔记」，或在创作者中心找到「薯条」入口</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>选择推广目标</h4>
+        <p>三个目标二选一：<br>
+        ① <strong>增加阅读</strong>：追求更多曝光，适合涨粉内容<br>
+        ② <strong>增加互动</strong>：追求点赞/收藏/评论，适合打品牌<br>
+        ③ <strong>增加粉丝/主页访问</strong>：适合账号冷启动期</p>
+        <div class="step-tip">💡 建议优先选「增加互动」，高互动率会带动后续自然流量继续扩散</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>设置定向人群</h4>
+        <p>
+        <strong>智能推荐</strong>：系统自动覆盖20+兴趣标签（新手推荐）<br>
+        <strong>自定义定向</strong>：手动设置性别、年龄、地域、兴趣标签<br><br>
+        例：母婴品牌 → 女性 + 25-35岁 + 一二线城市 + 育儿/辅食/绘本标签
+        </p>
+        <div class="step-tip">⚠️ 定向不要过窄，覆盖人群至少保持50万以上，否则消耗不动</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>设置预算与时长</h4>
+        <p>
+        起步推荐：<strong>50-100元，投放6-12小时</strong>，观察数据<br>
+        时长建议选择在黄金时段启动（晚7点前）<br>
+        预算不要一次全押，分批次投放，边看边追
+        </p>
+        <div class="step-tip">💡 小额多次比大额一次效果更稳定，遇到爆发点再追投</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h4>数据监控与追投决策</h4>
+        <p>
+        投放6小时后查看数据：<br>
+        ✅ 互动率＞10% → 立即追投100-200元<br>
+        ✅ 点击率＞8% → 继续跑量<br>
+        ❌ 互动率＜3% → 停止投放，优化内容<br>
+        ❌ 点击率＜4% → 考虑更换封面
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:16px;margin-bottom:12px;">
+    <div class="icon" style="width:26px;height:26px;font-size:13px;">🚀</div>
+    四阶段薯条打爆法
+  </div>
+
+  <div class="card">
+    <div style="display:grid;gap:10px;">
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0;">测试期</div>
+        <p style="font-size:12px;color:var(--gray);">投 <strong>50-75元</strong>，跑 <strong>6小时</strong>，重点看点击率和互动率，筛选值得追投的笔记</p>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="background:#FF6B7A;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0;">扩量期</div>
+        <p style="font-size:12px;color:var(--gray);">对互动率＞10%的笔记，<strong>追投100-200元</strong>，观察是否触发自然流量联动</p>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="background:#FF9BAD;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0;">引爆期</div>
+        <p style="font-size:12px;color:var(--gray);">将预算分散在<strong>黄金时段</strong>投放，单次投放结束后间隔2小时再次启动，避免算法疲劳</p>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start;">
+        <div style="background:#FFD0D8;color:var(--red);font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0;">续航期</div>
+        <p style="font-size:12px;color:var(--gray);">对确认爆文，每隔3-7天<strong>小额复投</strong>（50元），持续延长笔记生命周期</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- TAB 4: 聚光投放 -->
+<!-- ═══════════════════════════════════ -->
+<div class="section" id="tab-juguang">
+
+  <div class="section-title">
+    <div class="icon">🔦</div>
+    聚光平台：品牌精准投放指南
+  </div>
+  <div class="section-sub">企业商家精准获客的核心工具，功能强大但需要系统学习</div>
+
+  <div class="warn-box">
+    <div class="icon">⚠️</div>
+    <div>
+      <h5>开通前提条件</h5>
+      <p>需要完成小红书企业号认证 + 营业执照审核 + 账户充值（建议首充≥5000元确保起量）。个人号无法使用聚光。</p>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:16px;margin:20px 0 12px;">
+    <div class="icon" style="width:26px;height:26px;font-size:13px;">🗺️</div>
+    4大营销目标选择
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+    <div style="background:#FFF0F2;border-radius:12px;padding:14px;border:1px solid #FFD0D8;">
+      <div style="font-size:18px;margin-bottom:6px;">🌱</div>
+      <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:4px;">产品种草</div>
+      <div style="font-size:11px;color:var(--gray);">提升品牌/产品认知，追求曝光量和互动数据</div>
+    </div>
+    <div style="background:#EFF6FF;border-radius:12px;padding:14px;border:1px solid #BFDBFE;">
+      <div style="font-size:18px;margin-bottom:6px;">🏆</div>
+      <div style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px;">抢占赛道</div>
+      <div style="font-size:11px;color:var(--gray);">在竞争关键词前占据搜索展示位，打品类第一</div>
+    </div>
+    <div style="background:#ECFDF5;border-radius:12px;padding:14px;border:1px solid #A7F3D0;">
+      <div style="font-size:18px;margin-bottom:6px;">🛒</div>
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:4px;">商品销量</div>
+      <div style="font-size:11px;color:var(--gray);">直接导购购买，连接小红书商城或外链落地页</div>
+    </div>
+    <div style="background:#FFFBEB;border-radius:12px;padding:14px;border:1px solid #FDE68A;">
+      <div style="font-size:18px;margin-bottom:6px;">📋</div>
+      <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">客资收集</div>
+      <div style="font-size:11px;color:var(--gray);">收集用户手机号/微信，适合教育/房产/医美等行业</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:16px;margin:20px 0 12px;">
+    <div class="icon" style="width:26px;height:26px;font-size:13px;">📋</div>
+    聚光投放三步搭建
+  </div>
+
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>创建推广计划</h4>
+        <p>
+        进入聚光后台 → 推广 → 新建计划<br>
+        命名规则：<strong>日期 + 目标 + 产品</strong>（例：20250601_种草_防晒霜）<br>
+        选择：营销诉求 → 计费方式（CPM/CPC/oCPC）→ 日预算
+        </p>
+        <div class="step-tip">💡 建议命名规范化，方便后续数据复盘和跨团队协作</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>创建推广单元（Ad Group）</h4>
+        <p>
+        一个计划下建议创建<strong>2-3个单元</strong>对比测试<br>
+        每个单元设置不同定向组合：<br>
+        · 单元A：智能定向（系统自动）<br>
+        · 单元B：行业兴趣 + 年龄性别<br>
+        · 单元C：关键词定向 + 人群包<br>
+        观察3-5天后，关闭低效单元，集中预算到优势单元
+        </p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>创建推广创意</h4>
+        <p>
+        上传笔记素材（已发布笔记 或 广告素材）<br>
+        设置转化组件（购买按钮 / 表单 / 私信 / 直播入口）<br>
+        每个单元建议准备<strong>3-5套创意</strong>供系统择优推送
+        </p>
+        <div class="step-tip">💡 首选已有自然数据（互动率＞3%）的笔记作为投放素材，冷启动更快</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-title">💰 出价策略选择</div>
+    <div style="display:grid;gap:10px;">
+      <div style="border:1px solid #FFE8EB;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px;">CPM（千次曝光付费）</div>
+        <div style="font-size:12px;color:var(--gray);">适合：品牌曝光、大范围种草。按展示收费，不保证点击。适合预算充足、重品牌认知的场景。</div>
+      </div>
+      <div style="border:1px solid #BFDBFE;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px;color:var(--blue);">CPC（点击付费）</div>
+        <div style="font-size:12px;color:var(--gray);">适合：引流获客、搜索拦截。只有用户点击才付费，更可控。适合中小预算精准获客。</div>
+      </div>
+      <div style="border:1px solid #A7F3D0;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px;color:var(--green);">oCPC（优化点击付费）</div>
+        <div style="font-size:12px;color:var(--gray);">适合：收集转化、电商成交。系统用AI预测转化概率，自动优化出价，跑量后ROI更稳定。新手谨慎使用，需积累足够转化数据。</div>
+      </div>
+    </div>
+    <div class="step-tip" style="margin-top:12px;">💡 出价建议从保守值起（行业参考价×80%），每2-3天微调一次，达到稳定跑量后不要频繁改动</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 信息流 vs 搜索 预算分配</div>
+    <div class="budget-phases">
+      <div class="phase-row">
+        <div class="phase-name">搜索广告</div>
+        <div class="phase-bar-wrap">
+          <div class="phase-bar" style="width:60%;background:linear-gradient(to right,var(--red),var(--red-light));">60%</div>
+        </div>
+        <div class="phase-pct">60%</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-name">信息流</div>
+        <div class="phase-bar-wrap">
+          <div class="phase-bar" style="width:30%;background:linear-gradient(to right,var(--blue),#60A5FA);">30%</div>
+        </div>
+        <div class="phase-pct">30%</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-name">品牌专区</div>
+        <div class="phase-bar-wrap">
+          <div class="phase-bar" style="width:10%;background:linear-gradient(to right,var(--purple),#A78BFA);">10%</div>
+        </div>
+        <div class="phase-pct">10%</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--gray);">平台超<strong style="color:var(--red);">65%</strong>流量来自搜索场景，搜索广告应是主力预算方向，特别是对有明确购买意图的品类</p>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- TAB 5: 定向策略 -->
+<!-- ═══════════════════════════════════ -->
+<div class="section" id="tab-targeting">
+
+  <div class="section-title">
+    <div class="icon">🎯</div>
+    定向策略：精准触达目标用户
+  </div>
+  <div class="section-sub">定向不对，预算全浪费</div>
+
+  <div class="card">
+    <div class="card-title">🧩 三大定向类型</div>
+    <div style="display:grid;gap:10px;">
+      <div style="background:#FFF7F8;border-radius:10px;padding:12px;border-left:3px solid var(--red);">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px;">智能定向（推荐新手）</div>
+        <div style="font-size:12px;color:var(--gray);">系统根据行业/产品属性+投放目标，自动挖掘潜在人群。覆盖面广，适合冷启动期快速测试市场。无需手动设置，省时省力。</div>
+      </div>
+      <div style="background:#EFF6FF;border-radius:10px;padding:12px;border-left:3px solid var(--blue);">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px;color:var(--blue);">高级定向（推荐成熟期）</div>
+        <div style="font-size:12px;color:var(--gray);">手动选择：年龄/性别/地域 + 行业兴趣标签 + 关键词 + 人群包（DMP）。精准度高，但需要足够数据积累，覆盖量不能太窄。</div>
+      </div>
+      <div style="background:#ECFDF5;border-radius:10px;padding:12px;border-left:3px solid var(--green);">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px;color:var(--green);">人群包定向（推荐精细化）</div>
+        <div style="font-size:12px;color:var(--gray);">上传自有客户数据或使用平台预设人群包（竞品用户、高消费人群、看过同类内容的用户等），实现精准再营销。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:16px;margin:20px 0 12px;">
+    <div class="icon" style="width:26px;height:26px;font-size:13px;">🔍</div>
+    关键词投放策略
+  </div>
+
+  <div class="kw-section">
+    <div class="kw-header">🔑 关键词三层架构（建议每层10-20个词）</div>
+    <div class="kw-body">
+      <div class="kw-row">
+        <div class="kw-type">品牌词</div>
+        <div class="kw-examples">品牌名、品牌+产品词 → 拦截品牌搜索流量，防竞品截流<br><em>如：「雅诗兰黛」「SK-II精华」</em></div>
+      </div>
+      <div class="kw-row">
+        <div class="kw-type">品类词</div>
+        <div class="kw-examples">产品品类、核心功效词 → 覆盖有明确需求的用户<br><em>如：「防晒霜」「美白精华」「祛痘面膜」</em></div>
+      </div>
+      <div class="kw-row">
+        <div class="kw-type">场景词</div>
+        <div class="kw-examples">使用场景+人群词 → 触达潜在需求用户<br><em>如：「上班族护肤」「敏感肌护肤」「夏季防晒」</em></div>
+      </div>
+      <div class="kw-row">
+        <div class="kw-type">竞品词</div>
+        <div class="kw-examples">竞品品牌名/产品名 → 截流竞品搜索流量（需谨慎使用）<br><em>如：「XX替代」「XX平替」「比XX好用的」</em></div>
+      </div>
+      <div class="kw-row">
+        <div class="kw-type">长尾词</div>
+        <div class="kw-examples">高搜索量+低竞争度的细化词 → 低成本精准获客<br><em>如：「混合肌油皮夏天防晒霜推荐」</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📌 行业定向参考示例</div>
+    <div style="display:grid;gap:10px;">
+      <div style="background:#FFF7F8;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px;">🍼 母婴品牌</div>
+        <div class="pill-row">
+          <span class="pill">女性</span>
+          <span class="pill">25-35岁</span>
+          <span class="pill">一二线城市</span>
+          <span class="pill blue">育儿</span>
+          <span class="pill blue">辅食</span>
+          <span class="pill blue">母婴好物</span>
+        </div>
+      </div>
+      <div style="background:#FFF7F8;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px;">💄 美妆品牌</div>
+        <div class="pill-row">
+          <span class="pill">女性</span>
+          <span class="pill">18-30岁</span>
+          <span class="pill green">护肤</span>
+          <span class="pill green">彩妆</span>
+          <span class="pill green">新手教程</span>
+          <span class="pill gold">高消费</span>
+        </div>
+      </div>
+      <div style="background:#FFF7F8;border-radius:10px;padding:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px;">🏃 运动健身</div>
+        <div class="pill-row">
+          <span class="pill">25-40岁</span>
+          <span class="pill blue">健身</span>
+          <span class="pill blue">瑜伽</span>
+          <span class="pill blue">减脂</span>
+          <span class="pill green">运动装备</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <div class="icon">⚠️</div>
+    <div>
+      <h5>定向常见错误</h5>
+      <p>① 定向过窄：覆盖人群＜50万，系统无法起量<br>
+      ② 多个限制叠加：同时限制性别+年龄+地域+兴趣，流量断崖<br>
+      ③ 冷启动就用高级定向：建议先跑智能定向积累数据，再逐步精细化</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- TAB 6: 预算分配 -->
+<!-- ═══════════════════════════════════ -->
+<div class="section" id="tab-budget">
+
+  <div class="section-title">
+    <div class="icon">💰</div>
+    预算分配：不同阶段的投流策略
+  </div>
+  <div class="section-sub">钱花在刀刃上，每一分都要有产出</div>
+
+  <div class="card">
+    <div class="card-title">📅 投放四阶段预算策略</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-title">① 冷启动期（第1-2周）</div>
+        <div class="tl-desc">
+          <strong>预算占比：25%</strong><br>
+          工具：薯条为主 + 少量蒲公英KOC<br>
+          目标：测试内容方向，筛选高互动素材<br>
+          策略：多素材小预算赛马，淘汰互动率＜3%的笔记
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-title">② 蓄水期（第3-4周）</div>
+        <div class="tl-desc">
+          <strong>预算占比：35%</strong><br>
+          工具：信息流（70%）+ 搜索广告（30%）<br>
+          目标：积累A3人群，建立品牌认知<br>
+          策略：跑量优质笔记，同步跑关键词抢占搜索位
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-title">③ 爆发期（大促/节点）</div>
+        <div class="tl-desc">
+          <strong>预算占比：30%</strong><br>
+          工具：聚光信息流 + 聚光搜索（1:1比例）<br>
+          目标：最大化曝光，直接转化成交<br>
+          策略：提高出价20-30%，覆盖竞争关键词，连接购买落地页
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-title">④ 长效期（日常维护）</div>
+        <div class="tl-desc">
+          <strong>预算占比：10%</strong><br>
+          工具：薯条定期复投爆文<br>
+          目标：维持品牌热度，延长内容生命周期<br>
+          策略：每3-7天对Top笔记小额复投50-100元
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧮 聚光日预算如何设定？</div>
+    <div style="background:#FFF7F8;border-radius:10px;padding:14px;text-align:center;margin-bottom:12px;">
+      <div style="font-size:14px;font-weight:700;color:var(--dark);margin-bottom:8px;">预算公式</div>
+      <div style="font-size:16px;font-weight:800;color:var(--red);">日预算 = 目标成本 × 5</div>
+      <div style="font-size:12px;color:var(--gray);margin-top:6px;">例：行业客资成本100元 → 日预算建议≥500元</div>
+    </div>
+    <div style="font-size:12px;color:var(--gray);line-height:1.7;">
+      <strong style="color:var(--dark);">为什么是5倍？</strong><br>
+      预算过少，系统在还未找到目标用户前就已耗尽，无法完成冷启动学习。5倍的预算保证了系统有足够数据做优化，才能真正跑出稳定成本。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏗️ 五大工具协同矩阵</div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;font-size:12px;border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th style="background:#f9fafb;padding:8px;text-align:left;border-bottom:1px solid #FFE8EB;font-weight:700;color:var(--dark);">阶段</th>
+            <th style="background:#f9fafb;padding:8px;text-align:center;border-bottom:1px solid #FFE8EB;font-weight:700;color:var(--dark);">主要工具</th>
+            <th style="background:#f9fafb;padding:8px;text-align:center;border-bottom:1px solid #FFE8EB;font-weight:700;color:var(--dark);">核心目标</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;font-weight:600;">内容测试</td>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;text-align:center;">🍟 薯条</td>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;text-align:center;color:var(--gray);">筛优质素材</td>
+          </tr>
+          <tr>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;font-weight:600;">品牌种草</td>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;text-align:center;">🌸 蒲公英</td>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;text-align:center;color:var(--gray);">KOC内容铺量</td>
+          </tr>
+          <tr>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;font-weight:600;">精准投放</td>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;text-align:center;">🔦 聚光</td>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;text-align:center;color:var(--gray);">定向获客拉新</td>
+          </tr>
+          <tr>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;font-weight:600;">直播带货</td>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;text-align:center;">⛵ 乘风</td>
+            <td style="padding:8px;border-bottom:1px solid #FFF0F2;text-align:center;color:var(--gray);">直播间引流转化</td>
+          </tr>
+          <tr>
+            <td style="padding:8px;font-weight:600;">数据分析</td>
+            <td style="padding:8px;text-align:center;">📊 灵犀</td>
+            <td style="padding:8px;text-align:center;color:var(--gray);">跨平台效果归因</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- TAB 7: 数据优化 -->
+<!-- ═══════════════════════════════════ -->
+<div class="section" id="tab-data">
+
+  <div class="section-title">
+    <div class="icon">📊</div>
+    数据优化：关键指标拆解
+  </div>
+  <div class="section-sub">看懂数据，才能优化投放，降低获客成本</div>
+
+  <div class="card">
+    <div class="card-title">📐 核心指标参考值（2025版）</div>
+    <div class="metrics-grid" style="margin-bottom:10px;">
+      <div class="metric-card good">
+        <span class="metric-value">＞8%</span>
+        <div class="metric-label">搜索点击率(CTR)</div>
+        <div class="metric-sub">优质 ✓ 继续投</div>
+      </div>
+      <div class="metric-card warn">
+        <span class="metric-value">4-8%</span>
+        <div class="metric-label">搜索点击率</div>
+        <div class="metric-sub">一般 → 优化封面</div>
+      </div>
+      <div class="metric-card bad">
+        <span class="metric-value">＜4%</span>
+        <div class="metric-label">搜索点击率</div>
+        <div class="metric-sub">暂停 ✗ 停投</div>
+      </div>
+      <div class="metric-card good">
+        <span class="metric-value">＞3.5%</span>
+        <div class="metric-label">信息流CTR</div>
+        <div class="metric-sub">优质 ✓ 继续投</div>
+      </div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card good">
+        <span class="metric-value">＞10%</span>
+        <div class="metric-label">互动率</div>
+        <div class="metric-sub">立即追投！</div>
+      </div>
+      <div class="metric-card warn">
+        <span class="metric-value">3-10%</span>
+        <div class="metric-label">互动率</div>
+        <div class="metric-sub">可以投 观察</div>
+      </div>
+      <div class="metric-card bad">
+        <span class="metric-value">＜3%</span>
+        <div class="metric-label">互动率</div>
+        <div class="metric-sub">停投优化内容</div>
+      </div>
+      <div class="metric-card bad">
+        <span class="metric-value">＞45%</span>
+        <div class="metric-label">前3秒跳出率</div>
+        <div class="metric-sub">触发限流⚠️</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔄 优化决策路径</div>
+    <div style="display:grid;gap:10px;">
+      <div style="background:#ECFDF5;border-radius:10px;padding:12px;border-left:3px solid var(--green);">
+        <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:4px;">CTR低（＜4%）但互动率高</div>
+        <div style="font-size:12px;color:var(--gray);">问题在封面图，用户点进去后内容很好。→ 重新设计封面，增加吸引力的文字钩子和高对比色彩</div>
+      </div>
+      <div style="background:#FFFBEB;border-radius:10px;padding:12px;border-left:3px solid var(--gold);">
+        <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">CTR高（＞8%）但互动率低（＜3%）</div>
+        <div style="font-size:12px;color:var(--gray);">封面有吸引力但内容不够好，用户进来后失望离开。→ 优化笔记内容质量，增加干货/故事性/评论引导</div>
+      </div>
+      <div style="background:#FFF0F2;border-radius:10px;padding:12px;border-left:3px solid var(--red);">
+        <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:4px;">CTR高 + 互动率高，但转化差</div>
+        <div style="font-size:12px;color:var(--gray);">内容好但购买链接/落地页有问题。→ 检查购买按钮是否明显，落地页是否加载流畅，价格是否有竞争力</div>
+      </div>
+      <div style="background:#EFF6FF;border-radius:10px;padding:12px;border-left:3px solid var(--blue);">
+        <div style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px;">消耗快但成本高</div>
+        <div style="font-size:12px;color:var(--gray);">流量来了但质量差，用户不匹配。→ 检查定向设置是否精准，收窄人群，或更换创意素材的内容方向</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📈 ROI计算方法</div>
+    <div style="background:#FFF7F8;border-radius:10px;padding:14px;margin-bottom:12px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">单渠道ROI公式</div>
+      <div style="font-size:14px;color:var(--red);font-weight:800;text-align:center;padding:8px;">ROI = (直接销售额 + 预测后续转化) / 小红书总投入</div>
+    </div>
+    <div style="background:#FFF7F8;border-radius:10px;padding:14px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">多渠道联动ROI参考</div>
+      <div style="font-size:12px;color:var(--gray);line-height:1.7;">
+        小红书种草 → 搜索引擎/淘宝搜索 → 成交<br>
+        这条路径需要结合<strong>品牌词搜索量变化</strong>来评估小红书的实际价值，不能只看平台内直接转化
+      </div>
+    </div>
+    <div class="step-tip" style="margin-top:10px;">💡 行业参考：优质投放ROI目标为1:3以上。客资类产品关注CPL（每条线索成本），电商类关注ROAS（广告回报率）</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⏰ 黄金2小时优化法则</div>
+    <div style="font-size:13px;color:var(--gray);line-height:1.7;">
+      笔记发布后的前2小时，是系统算法评分的关键窗口期。<br><br>
+      在这2小时内：<br>
+      ① 主动在评论区引导话题（提问型评论引流最强）<br>
+      ② 转发到微信私域、朋友圈引导真实互动<br>
+      ③ 邀请团队成员/KOC互动评论（评论字数≥8字，权重是普通评论3倍）<br>
+      ④ 如果数据良好，立即启动薯条加速
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- TAB 8: 避坑指南 -->
+<!-- ═══════════════════════════════════ -->
+<div class="section" id="tab-pitfalls">
+
+  <div class="section-title">
+    <div class="icon">⚠️</div>
+    避坑指南：30个运营常犯错误
+  </div>
+  <div class="section-sub">别让别人踩过的坑，你再踩一遍</div>
+
+  <div style="margin-bottom:8px;font-size:13px;font-weight:700;color:var(--dark);">🚫 内容质量误区</div>
+  <div class="warn-box">
+    <div class="icon">❌</div>
+    <div>
+      <h5>误区1：内容差靠投钱救</h5>
+      <p>互动率低于3%的笔记，投再多薯条只是加速烧钱。算法不会因为你花了钱就提升推荐。必须先优化内容，再付费投流。</p>
+    </div>
+  </div>
+  <div class="warn-box">
+    <div class="icon">❌</div>
+    <div>
+      <h5>误区2：高点赞≠高转化</h5>
+      <p>互动数据可能来自娱乐性内容，与产品购买意图无关。要关注"有商品意图的互动"，比如问价格、问链接、问在哪买的评论。</p>
+    </div>
+  </div>
+  <div class="warn-box">
+    <div class="icon">❌</div>
+    <div>
+      <h5>误区3：忽视视频前3秒</h5>
+      <p>视频前3秒跳出率＞45%会直接触发系统限流。开头必须立刻抛出痛点或钩子，不能先铺垫再讲卖点。</p>
+    </div>
+  </div>
+
+  <div style="margin-bottom:8px;margin-top:16px;font-size:13px;font-weight:700;color:var(--dark);">🚫 投放操作误区</div>
+  <div class="warn-box">
+    <div class="icon">❌</div>
+    <div>
+      <h5>误区4：频繁修改投放计划</h5>
+      <p>聚光计划每次修改都会重新触发系统学习期（通常需要3-5天）。频繁改动会导致系统无法积累有效数据，成本反而更高。</p>
+    </div>
+  </div>
+  <div class="warn-box">
+    <div class="icon">❌</div>
+    <div>
+      <h5>误区5：定向过窄起不了量</h5>
+      <p>多维度叠加限制（性别+年龄+地域+兴趣+关键词），覆盖人群不足50万，系统找不到足够匹配的用户，消耗缓慢甚至停滞。</p>
+    </div>
+  </div>
+  <div class="warn-box">
+    <div class="icon">❌</div>
+    <div>
+      <h5>误区6：预算过少跑不出结果</h5>
+      <p>日预算低于目标成本3倍，系统无法完成冷启动学习。聚光建议日预算≥目标成本×5，薯条单次至少50元以上。</p>
+    </div>
+  </div>
+
+  <div style="margin-bottom:8px;margin-top:16px;font-size:13px;font-weight:700;color:var(--dark);">🚫 策略层面误区</div>
+  <div class="warn-box">
+    <div class="icon">❌</div>
+    <div>
+      <h5>误区7：只看平台内ROI</h5>
+      <p>小红书种草→其他平台成交是常见路径。只看小红书直接转化会严重低估ROI，要结合品牌词搜索量和全渠道销售变化综合评估。</p>
+    </div>
+  </div>
+  <div class="warn-box">
+    <div class="icon">❌</div>
+    <div>
+      <h5>误区8：投一次就期望爆</h5>
+      <p>投流是持续过程，不是一次押注。需要多轮测试、数据积累、逐步优化。期望一次投50元就出爆款的，往往会失望放弃。</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="success-box">
+    <div class="icon">✅</div>
+    <div>
+      <h5>投流成功的核心公式</h5>
+      <p>
+        <strong>优质内容</strong>（互动率＞3%）<br>
+        + <strong>精准定向</strong>（人群匹配度高）<br>
+        + <strong>合理预算</strong>（≥目标成本×5）<br>
+        + <strong>持续优化</strong>（数据驱动迭代）<br>
+        = <strong>持续正向ROI</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 投流SOP快速参考</div>
+    <div style="font-size:12px;color:var(--gray);line-height:2;">
+      <strong style="color:var(--dark);">发布笔记前</strong><br>
+      □ 封面图测试（AB测试不同封面设计）<br>
+      □ 标题包含核心关键词<br>
+      □ 评论区有引导话题<br>
+      <br>
+      <strong style="color:var(--dark);">发布后黄金2小时</strong><br>
+      □ 引导私域真实互动<br>
+      □ 评论区发布引流话题<br>
+      □ 监控互动率数据<br>
+      <br>
+      <strong style="color:var(--dark);">决定投流（互动率＞3%）</strong><br>
+      □ 确认目标：涨粉/引流/转化<br>
+      □ 选择工具：薯条/聚光<br>
+      □ 设置定向：匹配目标人群<br>
+      □ 设置预算：起步保守，分批追投<br>
+      <br>
+      <strong style="color:var(--dark);">投放中监控</strong><br>
+      □ 每6小时查看CTR和互动率<br>
+      □ CTR＜4% → 优化封面<br>
+      □ 互动率＞10% → 立即追投<br>
+      □ ROI低 → 检查落地页或定向
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <h3>小红书投流运营教程</h3>
+  <p>本教程基于2025年平台最新规则整理<br>平台规则持续迭代，建议定期验证数据基准</p>
+  <div class="footer-badge">
+    🎓 新手入门 · 进阶提升 · 持续更新
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+<script>
+  // Tab switching
+  function switchTab(el, id) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Accordion
+  function toggleAccordion(header) {
+    const item = header.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Checklist counter
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const total = document.querySelectorAll('#checklist input').length;
+      const checked = document.querySelectorAll('#checklist input:checked').length;
+      const result = document.getElementById('check-result');
+      result.style.display = 'block';
+      if (checked >= 5) {
+        result.style.background = '#ECFDF5';
+        result.style.color = '#065F46';
+        result.textContent = `✅ 满足 ${checked}/${total} 条，可以开始投流了！`;
+      } else if (checked >= 3) {
+        result.style.background = '#FFFBEB';
+        result.style.color = '#92400E';
+        result.textContent = `⚠️ 满足 ${checked}/${total} 条，建议先优化未达标项再投`;
+      } else {
+        result.style.background = '#FFF0F2';
+        result.style.color = 'var(--red)';
+        result.textContent = `❌ 仅满足 ${checked}/${total} 条，内容还需要打磨，现在投流效果差`;
+      }
+    });
+  });
+
+  // Scroll top button
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    if (window.scrollY > 300) btn.classList.add('show');
+    else btn.classList.remove('show');
+
+    // Progress bar
+    const doc = document.documentElement;
+    const pct = (window.scrollY / (doc.scrollHeight - doc.clientHeight)) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  });
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Animate budget bars on first view
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.getAttribute('data-width') || e.target.style.width;
+      }
+    });
+  }, { threshold: 0.3 });
+</script>
+
+</body>
+</html>
